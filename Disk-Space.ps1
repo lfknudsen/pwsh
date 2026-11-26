@@ -7,7 +7,7 @@ Windows exclusive.
 #>
 
 $obj = Get-WmiObject -Class Win32_LogicalDisk -ComputerName LOCALHOST
-$obj.Where({ $_.DriveType -eq 3 -or $_.DriveType -eq 4 }) `
+$obj.Where({ $_.DriveType -ge 2 -and $_.DriveType -le 6 }) `
 | Format-Table @{
     Label      = "Disk"
     Expression = { $_.DeviceID }
