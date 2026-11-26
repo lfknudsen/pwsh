@@ -7,6 +7,7 @@ Windows exclusive.
 #>
 
 $obj = Get-WmiObject -Class Win32_LogicalDisk -ComputerName LOCALHOST
+# 2 = Removable disk. 3 = Local drive. 4 = Network drive. 5 = CD-ROM. 6 = RAM drive.
 $obj.Where({ $_.DriveType -ge 2 -and $_.DriveType -le 6 }) `
 | Format-Table @{
     Label      = "Disk"
