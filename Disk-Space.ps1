@@ -16,7 +16,7 @@ $obj.Where({ $_.DriveType -ge 2 -and $_.DriveType -le 6 })`
 @{
     Label = "Total size"
     Expression = {
-        if ($_.Size -ne $null) {
+        if ($null -ne $_.Size) {
             "{0,7:N2} GB" -f [Math]::Round($_.Size / 1.00GB, 2)
         } else {
             ""
@@ -27,7 +27,7 @@ $obj.Where({ $_.DriveType -ge 2 -and $_.DriveType -le 6 })`
 @{
     Label = "Free space"
     Expression = { 
-        if ($_.FreeSpace -ne $null) {
+        if ($null -ne $_.FreeSpace) {
             "{0,7:N2} GB" -f [Math]::Round($_.FreeSpace / 1.00GB, 2)
         } else {
             ""
@@ -35,3 +35,4 @@ $obj.Where({ $_.DriveType -ge 2 -and $_.DriveType -le 6 })`
     }
     Alignment  = "right"
 }
+
