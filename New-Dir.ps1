@@ -31,4 +31,4 @@ New-Item -Type directory -Name $path > $Null
 if ($? -eq $false) {
     exit 1 # Exit early if unable to create directory.
 }
-Set-Location $path
+Change-Dir $path
