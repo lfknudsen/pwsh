@@ -41,6 +41,8 @@ if ($loc -eq "^") {
     $loc = $pwd.Drive.Root
 } elseif ($loc -eq "=") {
     $loc = $___initialDirectory___
+} elseif ($loc -eq "~") {
+    $loc = $HOME
 }
 
 $sep = [System.IO.Path]::DirectorySeparatorChar
