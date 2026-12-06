@@ -11,6 +11,8 @@ If set, do not print anything to stdout on error.
 Path(s) to the file(s) to execute this programme on.
 .PARAMETER successes
 Any file-paths that were successfully hidden/revealed are passed along in the pipeline.
+.PARAMETER recurse
+If set, recurse into subdirectories and hide/reveal all descendant directories and files.
 #>
 
 param(
