@@ -1,9 +1,10 @@
 # PWSH - Powershell Commands
 
-Shell scripts I use. Each header below shows the script name followed\
-by what I personally alias it to. Generally speaking, scripts support
-pipeline multi-line pipeline input for batch processing. Any that do not
-are an oversight on my part; feel free to open a PR fixing them.
+Shell scripts I use. Each header below shows the script name followed
+by what I personally alias it to.\
+Generally speaking, scripts support multi-line pipeline input for batch
+processing. Any that do not are an oversight on my part; feel free to open a
+PR fixing them.
 
 See [this repository](https://gitlab.com/lfknudsen/pwsh-config) for my config file.
 
