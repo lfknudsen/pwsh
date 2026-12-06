@@ -48,7 +48,7 @@ cd ^
 cd \
 ```
 
-### goto
+### Goto
 
 If the input path is a file, this command will `cd` to its directory.
 If the input path is a directory, this command will just `cd` there directly.
