@@ -149,8 +149,10 @@ Merge <between> <strings>
 
 ### Disk-Space (space)
 
-Displays the total and remaining disk space on each drive.\
-Almost certainly Windows exclusive.
+Displays the total and remaining disk space on each drive, including network
+drives.\
+This version is Windows exclusive. See `Disk-Space-Legacy.ps1` for a version
+that uses an older API that _should_ be cross-platform (untested).\
 Example:
 
 ```
