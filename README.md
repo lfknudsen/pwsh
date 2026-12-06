@@ -41,10 +41,11 @@ cd +
 cd =
 ```
 
-5. You can use `^` to go the root of the current directory (e.g. C:\\):
+5. You can use `^` or `\` to go the root of the current directory (e.g. C:\\):
 
 ```
 cd ^
+cd \
 ```
 
 ### goto
