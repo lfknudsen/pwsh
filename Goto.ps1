@@ -32,15 +32,23 @@ $loc = [System.String]::Join(" ", $path)
 # Makes "goto .." the same speed as "cd .."
 # Pretty pointless, but I've caught myself using "goto .." now and then
 if ($loc -eq "..") {
-    Push-Location -Path ..
+    Change-Dir ".."
     exit
 }
 if ($loc -eq "-") {
-    Pop-Location
+    Change-Dir "-"
+    exit
+}
+if ($loc -eq "+") {
+    Change-Dir "+"
     exit
 }
 if ($loc -eq "~") {
-    Push-Location -Path ~
+    Change-Dir "~"
+    exit
+}
+if ($loc -eq '\\') {
+    Change-Dir '\\'
     exit
 }
 
@@ -64,11 +72,7 @@ $attributes = $attributeString -split ", "
 
 # A directory entry's attributes are either returned as a comma-separated "list" or an integer,
 # so we check it either way.
-if ($attributes.Contains("Directory") -or $attributeString -band [System.IO.FileAttributes]::Directory) {
-    # Was a directory
-    Push-Location $loc
-} else {
-    # Was a file
-    $directory = [System.IO.Path]::GetDirectoryName($loc)
-    Push-Location -Path $directory
+if (!($attributes.Contains("Directory") -or $attributeString -band [System.IO.FileAttributes]::Directory)) {
+    $loc = [System.IO.Path]::GetDirectoryName($loc)
 }
+Change-Dir $loc
