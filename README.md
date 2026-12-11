@@ -96,6 +96,11 @@ Executes `git push` on each remote registered in the current git repository.\
 See [push](https://gitlab.com/lfknudsen/push) for a slightly more feature-rich,
 natively compiled version I wrote later.
 
+### Benchmark
+
+Executes a command multiple times, reporting the max, min, and mean time it took, along
+with the mean for the top and bottom 95%.
+
 ## Strings
 ### Cut-Prefix, Cut-Suffix
 
