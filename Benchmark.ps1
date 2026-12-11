@@ -37,21 +37,24 @@ for ([Uint32]$i = 0; $i -lt $Runs; $i++) {
     $Total += $Value
 }
 $Results.Sort()
-Write-Host "Results were:"
-Write-Host "Runs: $Runs"
-Write-Host "Max:  ${Max}ms"
-Write-Host "Min:  ${Min}ms"
-Write-Host "Mean: $($Total / $Runs)ms"
-if ($Runs -ge 20) {
-    $NumberToSkip = [Math]::Round($Runs * 0.05)
-    $Slow95 = 0
-    $Fast95 = 0
-    for ($i = $NumberToSkip; $i -lt $Results.Count; $i++) {
-        $Slow95 += $Results[$i]
-    }
-    for ($i = 0; $i -lt $Results.Count - $NumberToSkip; $i++) {
-        $Fast95 += $Results[$i]
-    }
-    Write-Host "Slowest 95%: $($Slow95 / ($Runs - $NumberToSkip))ms"
-    Write-Host "Fastest 95%: $($Fast95 / ($Runs - $NumberToSkip))ms"
+$Output = [PSCustomObject] @{
+    "Runs"       = $Runs;
+    "Max"        = $Max;
+    "Min"        = $Min;
+    "Mean"       = $($Total / $Runs);
+    "Slowest 95" = 0;
+    "Fastest 95" = 0; 
 }
+$NumberToSkip = [Math]::Round($Runs * 0.05)
+$Slow95 = 0
+$Fast95 = 0
+for ($i = $NumberToSkip; $i -lt $Results.Count; $i++) {
+    $Slow95 += $Results[$i]
+}
+for ($i = 0; $i -lt $Results.Count - $NumberToSkip; $i++) {
+    $Fast95 += $Results[$i]
+}
+$Output."Slowest 95" = $($Slow95 / ($Runs - $NumberToSkip))
+$Output."Fastest 95" = $($Fast95 / ($Runs - $NumberToSkip))
+
+Write-Output $Output
