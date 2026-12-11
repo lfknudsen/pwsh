@@ -9,7 +9,6 @@ The script block to execute and measure.
 .PARAMETER Runs
 The number of times to execute the script block.
 #>
-
 param(
     [ScriptBlock]$Command,
     [Parameter()][UInt32]$Runs = 5
@@ -24,7 +23,19 @@ $Results = [System.Collections.ArrayList]::new($Runs)
 $Max = [Int64]::MinValue
 $Min = [Int64]::MaxValue
 $Total = [Int64]0
-for ([Uint32]$i = 0; $i -lt $Runs; $i++) {
+
+$TotalRunsText = "$Runs"
+$PaddingText = Repeat $($TotalRunsText.Length) " "
+$Verbose = $PSCmdlet.MyInvocation.BoundParameters.ContainsKey('Verbose')
+for ([Uint32]$i = 1; $i -le $Runs; $i++) {
+    if ($Verbose) {
+        $Text = "$i"
+        $LengthDifference = $TotalRunsText.Length - $Text.Length
+        if ($LengthDifference -lt $PaddingText.Length) {
+            $PaddingText = Repeat $LengthDifference " "
+        }
+        Write-Host -NoNewline "`r$PaddingText$i/$TotalRunsText"
+    }
     $Out = Measure-Command $Command | Select-Object @{ Label = "ms"; Expression = { $_.TotalMilliseconds } }
     $Value = $Out.ms
     if ($Value -gt $Max) {
