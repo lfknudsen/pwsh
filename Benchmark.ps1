@@ -8,16 +8,21 @@ max, min, mean, mean of shortest 95%, and mean of fastest 95%.
 The script block to execute and measure.
 .PARAMETER Runs
 The number of times to execute the script block.
-.PARAMETER Ms
-If set, output is displayed in milliseconds. Overrides -S.
-.PARAMETER S
-If set, output is displayed in seconds.
+.PARAMETER Unit
+Determines the output unit, if any. Acceptable options are:
+"Ms"/"Milliseconds",
+"S"/"Seconds",
+"M"/"Minutes",
+"H"/"Hours",
+"D"/"Days",
+"T"/"Ticks".
+Milliseconds and ticks are output as integers; everything else is a floating-point number. 
+
 #>
 param(
     [ScriptBlock]$Command = $null,
     [Parameter()][UInt32]$Runs = 5,
-    [Parameter()][Switch]$Ms = $false,
-    [Parameter()][Switch]$S = $false
+    [Parameter()][String]$Unit = ""
 )
 
 if ($null -eq $Command) {
@@ -27,6 +32,34 @@ if ($null -eq $Command) {
 if ($Runs -le 0) {
     Write-Error "-Runs must be a positive number, but was $Runs."
     Exit 1
+}
+
+enum TimeUnit {
+    None = 0
+    Milliseconds = 1
+    Seconds = 2
+    Minutes = 3
+    Hours = 4
+    Days = 5
+    Ticks = 6
+}
+
+$UnitUsed = [TimeUnit]::None
+
+switch ($Unit) {
+    "Ms" { $UnitUsed = [TimeUnit]::Milliseconds }
+    "Milliseconds" { $UnitUsed = [TimeUnit]::Milliseconds }
+    "S" { $UnitUsed = [TimeUnit]::Seconds }
+    "Seconds" { $UnitUsed = [TimeUnit]::Seconds }
+    "M" { $UnitUsed = [TimeUnit]::Minutes }
+    "Minutes" { $UnitUsed = [TimeUnit]::Minutes }
+    "H" { $UnitUsed = [TimeUnit]::Hours }
+    "Hours" { $UnitUsed = [TimeUnit]::Hours }
+    "D" { $UnitUsed = [TimeUnit]::Days }
+    "Days" { $UnitUsed = [TimeUnit]::Days }
+    "T" { $UnitUsed = [TimeUnit]::Ticks }
+    "Ticks" { $UnitUsed = [TimeUnit]::Ticks }
+    default {}
 }
 
 $Results = [System.Collections.ArrayList]::new($Runs)
@@ -47,20 +80,28 @@ for ([Uint32]$i = 1; $i -le $Runs; $i++) {
         Write-Host -NoNewline "`r$PaddingText$Text/$TotalRunsText"
     }
     $Value = Measure-Command $Command
-    if ($ms) {
-        $Value = $Value.TotalMilliseconds
-    } elseif ($s) {
-        $Value = $Value.TotalSeconds
+
+    switch ($UnitUsed) {
+        "$([TimeUnit]::Milliseconds)" { $Value = $Value.TotalMilliseconds }
+        "$([TimeUnit]::Seconds)" { $Value = $Value.TotalSeconds }
+        "$([TimeUnit]::Minutes)" { $Value = $Value.TotalMinutes }
+        "$([TimeUnit]::Hours)" { $Value = $Value.TotalHours }
+        "$([TimeUnit]::Days)" { $Value = $Value.TotalDays }
+        "$([TimeUnit]::Ticks)" { $Value = $Value.Ticks }
+        default {}
     }
 
     if ($Value -gt $Max) {
         $Max = $Value
-    }
-    elseif ($Value -lt $Min ) {
+    } elseif ($Value -lt $Min ) {
         $Min = $Value
     }
     $Results.Add($Value) 1> $null
     $Mean += $Value / $Runs
+}
+
+if ($Runs -eq 1) {
+    $Min = $Max
 }
 
 $Results.Sort()
