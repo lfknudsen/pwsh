@@ -26,7 +26,7 @@ if ($Runs -le 0) {
 $Results = [System.Collections.ArrayList]::new($Runs)
 $Max = [Int64]::MinValue
 $Min = [Int64]::MaxValue
-$Total = [Int64]0
+$Mean = [Uint64] 0
 
 $TotalRunsText = "$Runs"
 $PaddingText = Repeat $($TotalRunsText.Length) " "
@@ -49,27 +49,28 @@ for ([Uint32]$i = 1; $i -le $Runs; $i++) {
         $Min = $Value
     }
     $Results.Add($Value) 1> $null
-    $Total += $Value
+    $Mean += $Value / $Runs
 }
 $Results.Sort()
 $Output = [PSCustomObject] @{
-    "Runs"       = $Runs;
-    "Max"        = $Max;
-    "Min"        = $Min;
-    "Mean"       = $($Total / $Runs);
-    "Slowest 95" = 0;
-    "Fastest 95" = 0; 
+    "Runs"        = $Runs;
+    "Max"         = $Max;
+    "Min"         = $Min;
+    "Mean"        = $Mean;
+    "Slowest 95%" = 0;
+    "Fastest 95%" = 0; 
 }
 $NumberToSkip = [Math]::Round($Runs * 0.05)
 $Slow95 = 0
 $Fast95 = 0
+$Unskipped = ($Runs - $NumberToSkip)
 for ($i = $NumberToSkip; $i -lt $Results.Count; $i++) {
-    $Slow95 += $Results[$i]
+    $Slow95 += $Results[$i] / $Unskipped
 }
 for ($i = 0; $i -lt $Results.Count - $NumberToSkip; $i++) {
-    $Fast95 += $Results[$i]
+    $Fast95 += $Results[$i] / $Unskipped
 }
-$Output."Slowest 95" = $($Slow95 / ($Runs - $NumberToSkip))
-$Output."Fastest 95" = $($Fast95 / ($Runs - $NumberToSkip))
+$Output."Slowest 95%" = $Slow95
+$Output."Fastest 95%" = $Fast95
 
 Write-Output $Output
