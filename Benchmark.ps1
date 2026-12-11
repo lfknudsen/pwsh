@@ -1,3 +1,15 @@
+<#
+.SYNOPSIS
+Measure the average execution time of a script block.
+.DESCRIPTION
+Measure the average execution time of a script block, outputting the
+max, min, mean, mean of shortest 95%, and mean of fastest 95%.
+.PARAMETER Command
+The script block to execute and measure.
+.PARAMETER Runs
+The number of times to execute the script block.
+#>
+
 param(
     [ScriptBlock]$Command,
     [Parameter()][UInt32]$Runs = 5
