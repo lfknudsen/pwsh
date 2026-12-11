@@ -10,10 +10,14 @@ The script block to execute and measure.
 The number of times to execute the script block.
 #>
 param(
-    [ScriptBlock]$Command,
+    [ScriptBlock]$Command = $null,
     [Parameter()][UInt32]$Runs = 5
 )
 
+if ($null -eq $Command) {
+    Write-Error "Must supply a script block."
+    Exit 1
+}
 if ($Runs -le 0) {
     Write-Error "-Runs must be a positive number, but was $Runs."
     Exit 1
