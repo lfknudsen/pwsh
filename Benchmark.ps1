@@ -5,7 +5,7 @@ Measure the average execution time of a script block.
 Measure the average execution time of a script block, outputting the
 max, min, mean, mean of shortest 95%, and mean of fastest 95%.
 .PARAMETER Command
-The script block to execute and measure.
+The script block to execute and measure. Mandatory (despite what the syntax section says).
 .PARAMETER Runs
 The number of times to execute the script block.
 .PARAMETER Unit
@@ -17,7 +17,6 @@ Determines the output unit, if any. Acceptable options are:
 "D"/"Days",
 "T"/"Ticks".
 Milliseconds and ticks are output as integers; everything else is a floating-point number. 
-
 #>
 param(
     [ScriptBlock]$Command = $null,
@@ -93,7 +92,8 @@ for ([Uint32]$i = 1; $i -le $Runs; $i++) {
 
     if ($Value -gt $Max) {
         $Max = $Value
-    } elseif ($Value -lt $Min ) {
+    }
+    elseif ($Value -lt $Min ) {
         $Min = $Value
     }
     $Results.Add($Value) 1> $null
