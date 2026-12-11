@@ -29,7 +29,7 @@ $Min = [Int64]::MaxValue
 $Mean = [Uint64] 0
 
 $TotalRunsText = "$Runs"
-$PaddingText = Repeat $($TotalRunsText.Length) " "
+$PaddingText = Repeat $TotalRunsText.Length " "
 $Verbose = $PSCmdlet.MyInvocation.BoundParameters.ContainsKey('Verbose')
 for ([Uint32]$i = 1; $i -le $Runs; $i++) {
     if ($Verbose) {
@@ -72,5 +72,10 @@ for ($i = 0; $i -lt $Results.Count - $NumberToSkip; $i++) {
 }
 $Output."Slowest 95%" = $Slow95
 $Output."Fastest 95%" = $Fast95
+
+if ($Verbose) {
+    $PaddingText = Repeat $($TotalRunsText.Length * 2 + 1) " "
+    Write-Host -NoNewline "`r$PaddingText"
+}
 
 Write-Output $Output
