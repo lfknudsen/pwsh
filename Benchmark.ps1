@@ -8,10 +8,16 @@ max, min, mean, mean of shortest 95%, and mean of fastest 95%.
 The script block to execute and measure.
 .PARAMETER Runs
 The number of times to execute the script block.
+.PARAMETER Ms
+If set, output is displayed in milliseconds. Overrides -S.
+.PARAMETER S
+If set, output is displayed in seconds.
 #>
 param(
     [ScriptBlock]$Command = $null,
-    [Parameter()][UInt32]$Runs = 5
+    [Parameter()][UInt32]$Runs = 5,
+    [Parameter()][Switch]$Ms = $false,
+    [Parameter()][Switch]$S = $false
 )
 
 if ($null -eq $Command) {
@@ -40,8 +46,13 @@ for ([Uint32]$i = 1; $i -le $Runs; $i++) {
         }
         Write-Host -NoNewline "`r$PaddingText$Text/$TotalRunsText"
     }
-    $Out = Measure-Command $Command | Select-Object @{ Label = "ms"; Expression = { $_.TotalMilliseconds } }
-    $Value = $Out.ms
+    $Value = Measure-Command $Command
+    if ($ms) {
+        $Value = $Value.TotalMilliseconds
+    } elseif ($s) {
+        $Value = $Value.TotalSeconds
+    }
+
     if ($Value -gt $Max) {
         $Max = $Value
     }
@@ -51,6 +62,7 @@ for ([Uint32]$i = 1; $i -le $Runs; $i++) {
     $Results.Add($Value) 1> $null
     $Mean += $Value / $Runs
 }
+
 $Results.Sort()
 $Output = [PSCustomObject] @{
     "Runs"        = $Runs;
