@@ -34,7 +34,7 @@ for ([Uint32]$i = 1; $i -le $Runs; $i++) {
         if ($LengthDifference -lt $PaddingText.Length) {
             $PaddingText = Repeat $LengthDifference " "
         }
-        Write-Host -NoNewline "`r$PaddingText$i/$TotalRunsText"
+        Write-Host -NoNewline "`r$PaddingText$Text/$TotalRunsText"
     }
     $Out = Measure-Command $Command | Select-Object @{ Label = "ms"; Expression = { $_.TotalMilliseconds } }
     $Value = $Out.ms
